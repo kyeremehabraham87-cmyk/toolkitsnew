@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang='en'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>ToolKits: PDF, QR and text tools</title><meta name='description' content='Free browser tools for PDFs, QR codes and picture to text.'><link href='https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap' rel='stylesheet'><style>
+:root{--ink:#17143a;--mut:#5d5a7a;--bg:#f5f6ff;--card:#fff;--line:#e2e3f5;--a:#4f2fd6;--grad:linear-gradient(120deg,#35159e,#6a35e8 48%,#0b8f9e)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.65 'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--a)}img{max-width:100%;height:auto}
+.w{max-width:1040px;margin:auto;padding:0 18px}
+header{background:var(--grad);color:#fff}
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:16px 18px}
+.nav a{color:#fff;text-decoration:none;font-weight:600;margin-right:14px}
+.brand{font-size:1.35rem;font-weight:800}
+.hero{padding:40px 18px 56px}.hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;margin:0 0 12px;max-width:16ch}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.tabs a{background:#fff;color:#35159e;padding:10px 16px;border-radius:99px;font-weight:600;text-decoration:none}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:28px}
+.tool,.post-outer,.page{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.tool h2{margin:0;font-size:1.3rem}.tool p{color:var(--mut);margin:4px 0 14px}
+input,textarea{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:#fafaff}
+button,.btn{display:inline-block;background:var(--grad);color:#fff;border:0;border-radius:10px;padding:12px 18px;font:600 1rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;text-decoration:none}
+:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.msg{font-weight:600;min-height:1.6em;margin:8px 0 0}
+#qrbox img,#qrbox canvas{margin:12px 0}#qrbox canvas+img{margin-top:12px}
+main{padding-bottom:40px}.post-outer{margin-top:22px}
+footer{background:#17143a;color:#cfcdf0;padding:28px 0}footer a{color:#fff;margin-right:14px;display:inline-block}
+
+:root[data-theme=dark]{--ink:#eceaff;--mut:#b4b1d6;--bg:#100e24;--card:#1b1838;--line:#332f5e;--a:#a99bff}
+input,textarea{background:var(--bg);color:var(--ink)}
+.hero{background:repeating-linear-gradient(transparent 0 31px,#ffffff1c 31px 32px);border-left:3px double #ffd166;margin-top:8px}
+.tool{--c:#6a35e8;border-top:8px solid var(--c);border-radius:4px 28px 18px 18px}
+#file{--c:#e0567a}#content{--c:#0b8f9e}#qr{--c:#e59a0b}
+.page{margin-top:24px;max-width:760px}.help{margin-top:28px}
+.ctl{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.ctl button{padding:6px 12px;background:#ffffff26}
+.ctl input{width:100px;margin:0;padding:0;background:none}
+#dim{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:99}
+[hidden]{display:none!important}
+
+:root{--ink:#0b1f4b;--bg:#fff;--card:#fff;--line:#d5deef;--mut:#4a5878;--a:#153e90;--grad:linear-gradient(120deg,#07153a,#0b2560 55%,#173f8f)}
+:root[data-theme=dark]{--ink:#eef3ff;--mut:#aebbd8;--bg:#060f27;--card:#0d1b3f;--line:#243766;--a:#9dbbff}
+.tool,#file,#content,#qr,#scan{--c:#0b2560}:root[data-theme=dark] .tool{--c:#9dbbff}
+.hero{border-left-color:#fff}.tabs a{color:#0b2560}
+footer{background:#07153a;color:#d5deef}
+.brand{display:flex;align-items:center;gap:10px}
+video{width:100%;border-radius:10px;margin-top:10px}#scanOut{overflow-wrap:anywhere}
+
+.hero{background:none;border:0;margin:0}
+.brand{background:linear-gradient(135deg,#fff,#dbe7ff);color:#07153a!important;padding:8px 18px 8px 8px;border-radius:16px}
+.brand rect{fill:#0b2560}.brand path{fill:#fff}.brand circle{fill:#7fb0ff}
+footer{background:linear-gradient(135deg,#050d26,#0b2560 60%,#1b4ea8);border-top:6px solid #7fb0ff;padding:36px 0}
+.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}.foot strong{color:#fff;font-size:1.15rem}
+.tool{border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.tool h2{margin:-22px -22px 14px;padding:18px 22px;color:#fff;background:var(--g)}
+.tool button{background:var(--g)}
+#file{--g:linear-gradient(120deg,#0b2560,#1d5fd1)}#content{--g:linear-gradient(120deg,#1a1452,#5b3fc4)}
+#qr{--g:linear-gradient(120deg,#062f4f,#08788c)}#scan{--g:linear-gradient(120deg,#3a1259,#a32f7a)}
+#ocr{--g:linear-gradient(120deg,#063b33,#17855a)}
+select{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:0 8px 10px 0}
+.view{position:relative;margin:auto}.view:after{content:'';position:absolute;inset:18%;border:3px solid #fff;border-radius:14px;pointer-events:none}
+.view video{display:block}
+
+.glass{position:sticky;top:0;z-index:50;display:flex;gap:8px;overflow-x:auto;padding:10px 14px;background:#0b256026;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid #7fb0ff55}
+.glass a{white-space:nowrap;text-decoration:none;font-weight:600;color:var(--ink);background:#ffffff40;border:1px solid #7fb0ff66;border-radius:14px;padding:8px 14px;margin:auto}
+.tool{scroll-margin-top:72px}
+.w{max-width:1280px}.brand em{font-style:normal;color:#1d5fd1}.brand rect:first-child{fill:#0b2560}.brand rect{fill:#7fb0ff}.brand rect:nth-of-type(2){fill:#fff}
+.brand svg rect:first-child{fill:#0b2560}.brand path{fill:#fff}
+body{background:radial-gradient(circle at 0 30%,#7fb0ff22,transparent 45%),var(--bg)}
+.hero{padding:44px 18px 64px}.hero h1{max-width:20ch}.hero p{font-size:1.15rem}
+.layout{max-width:1280px;margin:auto;padding:0 18px;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:28px;align-items:start}
+.side{position:sticky;top:18px;margin-top:28px;padding:18px;border-radius:22px;background:color-mix(in srgb,var(--card) 70%,transparent);backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 18px 40px #0b25601f}
+.side h2{font-size:1.05rem;margin:0 0 10px}.side a{display:flex;gap:10px;padding:12px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600}
+.side a:hover{background:#7fb0ff33}
+.tool{box-shadow:0 14px 34px #0b256017;transition:transform .2s,box-shadow .2s;scroll-margin-top:18px}.tool:hover{transform:translateY(-3px);box-shadow:0 20px 44px #0b256030}
+.tool h2{padding:24px 22px}#ocr{grid-column:1/-1}
+#fab{display:none}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}
+.side{position:fixed;z-index:60;top:auto;right:12px;bottom:76px;width:250px;max-height:70vh;overflow:auto;display:none;background:var(--card)}
+.side.open{display:block}#fab{display:block;position:fixed;right:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:61;border-radius:99px;box-shadow:0 10px 24px #0005}}
+@media(prefers-reduced-motion:reduce){.tool{transition:none}html{scroll-behavior:auto}}
+@media(min-width:901px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head>
+<body>
+<div id='dim'></div>
+<header>
+<nav class='w nav'>
+<a class='brand' href='./'><svg aria-hidden='true' width='42' height='42' viewBox='0 0 48 48'><rect width='48' height='48' rx='14' fill='#0b2560'/><rect x='9' y='9' width='13' height='13' rx='4' fill='#fff'/><rect x='26' y='9' width='13' height='13' rx='4' fill='#7fb0ff'/><rect x='9' y='26' width='13' height='13' rx='4' fill='#7fb0ff'/><path d='M32.500 24l8.500 8.500-8.500 8.500-8.500-8.500z' fill='#fff'/></svg><span>Tool<em>Kits</em></span></a>
+<div><a href='./'>Home</a><a href='#tools'>Tools</a><a href='#about-us'>About</a><a href='#contact-us'>Contact</a></div>
+<div class='ctl'><button id='mode' onclick='toggleMode()' type='button'>Dark mode</button><label>Brightness <input id='bright' max='100' min='50' oninput='setBright(this.value)' type='range' value='100'/></label></div>
+</nav>
+
+<div class='w hero'>
+<h1>Everyday tools in one place</h1>
+<p>Simple tools for students, teachers and creators.</p>
+</div>
+
+</header>
+<div class='layout'>
+<main>
+<section class='page' hidden='hidden' id='about-us'><h1>About us</h1><p>ToolKits offers simple online tools for students, teachers and creators, along with educational articles. You can turn files and text into PDFs and create QR codes.</p><h2>What you can do here</h2><p>Make a PDF from pictures or typed notes, create a QR code for a link, or scan a code from a picture or your camera. No account is needed.</p><h2>Who it is for</h2><p>Students preparing assignments, teachers sharing handouts and anyone who wants a quick tool on a phone or computer.</p><p><a class='btn' href='./'>Back to home</a></p></section>
+<section class='page' hidden='hidden' id='contact-us'><h1>Contact us</h1><p>Thank you for using ToolKits. Our contact details will be added soon.</p><p><a class='btn' href='./'>Back to home</a></p></section>
+<section class='page' hidden='hidden' id='privacy-policy'><h1>Privacy policy</h1><p>File to PDF, Content to PDF and URL to QR work in your browser. We do not upload what you enter in them. Your theme and brightness choices are saved on your device.</p><p>Third-party vendors, including Google, use cookies to serve ads based on your visits to this and other websites. You can turn off personalised ads in <a href='https://adssettings.google.com'>Google Ads Settings</a>.</p><p>This site is hosted on Render and uses Google Fonts, jsDelivr and cdnjs, which may receive technical data such as your IP address.</p><h2>Picture to text</h2><p>Text is read from your picture inside your browser. The reading software and language files are downloaded from third-party servers.</p><h2>Camera and pictures</h2><p>The QR scanner reads your camera or chosen picture inside your browser. We do not record or upload it. You can refuse camera access and upload a picture instead.</p><p><a class='btn' href='./'>Back to home</a></p></section>
+<section class='page' hidden='hidden' id='terms'><h1>Terms</h1><p>Use the tools lawfully. Only convert material that you own or have permission to use. Tools are provided as they are and may change or stop without notice.</p><h2>Your responsibility</h2><p>You keep responsibility for your files and text. Keep your own copies. Check a scanned link before opening it, because a QR code can lead to an unsafe site.</p><p><a class='btn' href='./'>Back to home</a></p></section>
+<section class='page' hidden='hidden' id='disclaimer'><h1>Disclaimer</h1><p>Articles are for general information. Check important files and results yourself.</p><h2>No guarantee</h2><p>We try to keep the tools working, but results can differ between devices. Links found in QR codes belong to other people, and we do not control or endorse them.</p><p><a class='btn' href='./'>Back to home</a></p></section>
+<div id='home'>
+
+<div class='tools' id='tools'>
+<section class='tool' id='file'><h2>File to PDF</h2><p>Turn JPG, PNG, WEBP or TXT files into PDF.</p>
+<input accept='image/*,.txt' aria-label='Choose files' id='files' onchange='$(&quot;fileDl&quot;).hidden=true' multiple='multiple' type='file'/>
+<button onclick='filePdf()' type='button'>Convert to PDF</button> <button hidden='hidden' id='fileDl' onclick='made.save(&quot;toolkits.pdf&quot;)' type='button'>Download PDF</button><p aria-live='polite' class='msg' id='fileMsg'></p></section>
+<section class='tool' id='content'><h2>Content to PDF</h2><p>Type or paste text, then download it as a PDF.</p>
+<input aria-label='Document title' id='ttl' placeholder='Title'/>
+<textarea aria-label='Document text' id='txt' oninput='$(&quot;txtDl&quot;).hidden=!this.value.trim()' placeholder='Your text' rows='6'></textarea>
+<button hidden='hidden' id='txtDl' onclick='textPdf()' type='button'>Download PDF</button><p aria-live='polite' class='msg' id='txtMsg'></p></section>
+<section class='tool' id='qr'><h2>URL to QR code</h2><p>Make a code people can scan, and download it.</p>
+<input aria-label='Website link' id='qrUrl' placeholder='https://example.com' type='url'/>
+<button onclick='makeQr()' type='button'>Create QR code</button><p aria-live='polite' class='msg' id='qrMsg'></p>
+<div id='qrbox'></div><button hidden='hidden' id='qrDl' onclick='saveQr()' type='button'>Download PNG</button></section>
+<section class='tool' id='scan'><h2>Scan a QR code</h2><p>Upload a picture of a code, or point your camera at it.</p>
+<input accept='image/*' aria-label='QR code picture' id='qrPic' onchange='scanPic(this)' type='file'/>
+<div><label>Camera <select id='camSide' onchange='if(stream)startCam()'><option value='environment'>Back</option><option value='user'>Front</option></select></label>
+<label>View size <select onchange='$(&quot;view&quot;).style.maxWidth=this.value'><option value='240px'>Small</option><option selected='selected' value='360px'>Medium</option><option value='100%'>Large</option></select></label></div>
+<button onclick='startCam()' type='button'>Use camera</button> <button hidden='hidden' id='camStop' onclick='stopCam()' type='button'>Stop camera</button>
+<div class='view' hidden='hidden' id='view' style='max-width:360px'><video id='cam' muted='muted' playsinline='playsinline'></video></div>
+<p aria-live='polite' class='msg' id='scanMsg'></p><p id='scanOut'></p></section>
+<section class='tool' id='ocr'><h2>Picture to text (AI)</h2><p>Take or upload a clear photo of printed text.</p>
+<select aria-label='Text language' id='lang'><option value='eng'>English</option><option value='urd'>Urdu</option><option value='ara'>Arabic</option><option value='hin'>Hindi</option><option value='fra'>French</option></select>
+<input accept='image/*' aria-label='Picture with text' id='ocrPic' type='file'/>
+<button id='ocrGo' onclick='extract()' type='button'>Extract text</button><p aria-live='polite' class='msg' id='ocrMsg'></p>
+<div hidden='hidden' id='ocrRes'><textarea aria-label='Extracted text' dir='auto' id='ocrText' rows='7'></textarea>
+<button onclick='copyText()' type='button'>Copy text</button> <button onclick='toPdf()' type='button'>Use in Content to PDF</button></div></section>
+</div>
+<section class='page help'><h2>How to use these tools</h2><p><b>File to PDF:</b> choose images or one text file, convert, then download. Each image becomes its own page.</p><p><b>Content to PDF:</b> add a title, write your text, then download. It suits notes, assignments and handouts.</p><p><b>Scan QR:</b> upload a clear picture, or tap Use camera and allow access. Read the result before opening it.</p><p><b>Picture to text:</b> choose the language, add a sharp, well-lit photo and check the result for mistakes.</p><p><b>URL to QR:</b> paste a full link, create the code and scan it once to test it before printing.</p></section>
+
+
+
+</div>
+</main>
+<aside class='side' id='side'><nav aria-label='All tools'><h2>All tools</h2><a href='#file'><span aria-hidden='true'>📄</span>File to PDF</a><a href='#content'><span aria-hidden='true'>✍️</span>Content to PDF</a><a href='#qr'><span aria-hidden='true'>🔳</span>Make QR code</a><a href='#scan'><span aria-hidden='true'>📷</span>Scan QR code</a><a href='#ocr'><span aria-hidden='true'>🔤</span>Picture to text</a></nav></aside>
+</div>
+<button aria-controls='side' aria-expanded='false' id='fab' type='button'>☰ Tools</button>
+<footer><div class='w foot'>
+<div><strong>ToolKits</strong><p>Simple tools and articles for learning.</p></div>
+<p><a href='./'>Home</a><a href='#about-us'>About us</a><a href='#contact-us'>Contact us</a><a href='#privacy-policy'>Privacy policy</a><a href='#terms'>Terms</a><a href='#disclaimer'>Disclaimer</a></p>
+<p>&#169; ToolKits.</p>
+</div></footer>
+<script src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'></script>
+<script src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'></script>
+<script src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js'></script>
+<script src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js'></script>
+<script>
+
+function $(i){return document.getElementById(i)}
+function say(i,t){$(i).textContent=t}
+function link(v){try{var u=new URL(v.trim());return /^https?:$/.test(u.protocol)?u:null}catch(e){return null}}
+var made;
+function makeText(title,text){
+  var pdf=new jspdf.jsPDF(),c=document.createElement('canvas'),x=c.getContext('2d'),y,first=true;
+  c.width=1240;c.height=1754;
+  function clear(){x.fillStyle='#fff';x.fillRect(0,0,1240,1754);y=130}
+  function flush(){if(!first)pdf.addPage();first=false;pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,210,297);clear()}
+  function write(str,size,bold){
+    str.split('\n').forEach(function(par){
+      var rtl=/[\u0590-\u08FF]/.test(par),line='';
+      function out(){
+        if(y>1650)flush();
+        x.fillStyle='#111';x.font=(bold?'bold ':'')+size+'px sans-serif';
+        x.direction=rtl?'rtl':'ltr';x.textAlign=rtl?'right':'left';
+        x.fillText(line,rtl?1130:110,y);y+=size*1.7;line='';
+      }
+      x.font=(bold?'bold ':'')+size+'px sans-serif';
+      par.split(/(\s+)/).forEach(function(word){
+        if(line&&x.measureText(line+word).width>1020)out();
+        Array.from(word).forEach(function(ch){if(x.measureText(line+ch).width>1020)out();line+=ch});
+      });
+      out();
+    });
+  }
+  clear();if(title)write(title,44,true);write(text,28,false);flush();return pdf;
+}
+function textPdf(){
+  var t=$('txt').value;if(!t.trim())return say('txtMsg','Add some text first.');
+  if(t.length>100000)return say('txtMsg','Use 100,000 characters or fewer.');
+  makeText($('ttl').value,t).save('document.pdf');say('txtMsg','PDF downloaded.');
+}
+function loadImg(f){return new Promise(function(ok,no){
+  var i=new Image();i.onload=function(){
+    var k=Math.min(1,2000/Math.max(i.width,i.height)),c=document.createElement('canvas');
+    c.width=i.width*k;c.height=i.height*k;
+    var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);
+    ok(c);URL.revokeObjectURL(i.src)};
+  i.onerror=no;i.src=URL.createObjectURL(f)})}
+async function filePdf(){
+  var l=Array.from($('files').files);if(!l.length)return say('fileMsg','Choose a file first.');
+  try{
+    if(l.length===1&&/\.txt$/i.test(l[0].name)){
+      made=makeText(l[0].name.replace(/\.txt$/i,''),await l[0].text());
+      $('fileDl').hidden=false;return say('fileMsg','Your PDF is ready.');
+    }
+    if(l.some(function(f){return !/^image\//.test(f.type)}))return say('fileMsg','Choose images only, or one TXT file.');
+    var pdf=new jspdf.jsPDF();
+    for(var n=0;n<l.length;n++){
+      var c=await loadImg(l[n]),k=Math.min(190/c.width,277/c.height);
+      if(n)pdf.addPage();
+      pdf.addImage(c.toDataURL('image/jpeg',.9),'JPEG',10,10,c.width*k,c.height*k);
+    }
+    made=pdf;$('fileDl').hidden=false;say('fileMsg','Your PDF is ready.');
+  }catch(e){say('fileMsg','That file could not be read. Try JPG or PNG.')}
+}
+function makeQr(){
+  var u=link($('qrUrl').value);$('qrbox').innerHTML='';$('qrDl').hidden=true;
+  if(!u)return say('qrMsg','Enter a full link starting with https://');
+  try{new QRCode($('qrbox'),{text:u.href,width:220,height:220,correctLevel:QRCode.CorrectLevel.M});
+    $('qrDl').hidden=false;say('qrMsg','Scan it to test it.')}
+  catch(e){say('qrMsg','That link is too long. Try a shorter one.')}
+}
+function saveQr(){
+  var s=$('qrbox').querySelector('canvas'),c=document.createElement('canvas');
+  c.width=c.height=260;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,260,260);x.drawImage(s,20,20);
+  var a=document.createElement('a');a.href=c.toDataURL();a.download='qr-code.png';a.click();
+}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function setMode(m){document.documentElement.setAttribute('data-theme',m);$('mode').textContent=m==='dark'?'Light mode':'Dark mode'}
+function toggleMode(){var m=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';setMode(m);store('mode',m)}
+function setBright(v){v=Math.max(50,Math.min(100,+v||100));$('dim').style.opacity=(100-v)/100;$('bright').value=v;store('bright',v)}
+function route(){
+  var id=location.hash.slice(1),shown=false;
+  document.querySelectorAll('section.page[id]').forEach(function(p){p.hidden=p.id!==id;if(!p.hidden)shown=true});
+  $('home').hidden=shown;
+  var hero=document.querySelector('.hero');if(hero)hero.hidden=shown;
+  if(shown)scrollTo(0,0);else if(id&&$(id))$(id).scrollIntoView();
+}
+setMode(store('mode')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+setBright(store('bright')||100);
+addEventListener('hashchange',route);route();
+var stream=null,camRun=0;
+function readQr(src,w,h){
+  var k=Math.min(1,1000/Math.max(w,h)),c=document.createElement('canvas');
+  c.width=Math.round(w*k);c.height=Math.round(h*k);
+  var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(src,0,0,c.width,c.height);
+  var r=jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height);
+  return r&&r.data;
+}
+function showScan(t){
+  say('scanMsg','Code found:');$('scanOut').textContent=t;
+  var u=link(t);if(!u)return;
+  var a=document.createElement('a');a.className='btn';a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open link';
+  $('scanOut').append(document.createElement('br'),a);
+}
+async function scanPic(input){
+  var f=input.files[0];if(!f)return;stopCam();$('scanOut').textContent='';
+  try{var c=await loadImg(f),t=readQr(c,c.width,c.height);
+    if(t)showScan(t);else say('scanMsg','No code found. Try a clearer, closer picture.')}
+  catch(e){say('scanMsg','That picture could not be read. Try JPG or PNG.')}
+  input.value='';
+}
+function stopCam(){
+  camRun++;if(stream)stream.getTracks().forEach(function(t){t.stop()});
+  stream=null;$('view').hidden=$('camStop').hidden=true;say('scanMsg','');
+}
+async function startCam(){
+  stopCam();var run=camRun;$('scanOut').textContent='';
+  try{
+    var st=await navigator.mediaDevices.getUserMedia({video:{facingMode:$('camSide').value,width:{ideal:1280},height:{ideal:720}}});
+    if(run!==camRun){st.getTracks().forEach(function(t){t.stop()});return}
+    stream=st;var v=$('cam');v.muted=true;v.srcObject=st;$('view').hidden=$('camStop').hidden=false;await v.play();
+    say('scanMsg','Point at the code. Camera: '+v.videoWidth+' × '+v.videoHeight+' px');
+    (function tick(){
+      if(run!==camRun)return;
+      var t=v.videoWidth&&readQr(v,v.videoWidth,v.videoHeight);
+      if(t){stopCam();showScan(t)}else setTimeout(tick,250);
+    })();
+  }catch(e){stopCam();say('scanMsg','Camera unavailable. Allow access or upload a picture.')}
+}
+addEventListener('hashchange',function(){if(/-|terms|disclaimer/.test(location.hash))stopCam()});
+document.addEventListener('visibilitychange',function(){if(document.hidden)stopCam()});
+async function extract(){
+  var f=$('ocrPic').files[0];if(!f)return say('ocrMsg','Choose a picture first.');
+  var b=$('ocrGo'),w;b.disabled=true;$('ocrRes').hidden=true;
+  try{
+    var img=await loadImg(f);
+    say('ocrMsg','Loading the reader. The first time takes longer.');
+    w=await Tesseract.createWorker($('lang').value,1,{logger:function(m){if(m.status==='recognizing text')say('ocrMsg','Reading: '+Math.round(m.progress*100)+'%')}});
+    var t=(await w.recognize(img)).data.text.trim();
+    if(t){$('ocrText').value=t;$('ocrRes').hidden=false;say('ocrMsg','Done. Please check the text.')}
+    else say('ocrMsg','No text found. Try a clearer picture.');
+  }catch(e){say('ocrMsg','Could not read it. Check your connection and use JPG or PNG.')}
+  if(w)w.terminate();b.disabled=false;
+}
+function copyText(){
+  navigator.clipboard.writeText($('ocrText').value).then(function(){say('ocrMsg','Text copied.')},function(){say('ocrMsg','Select the text and copy it.')});
+}
+function toPdf(){
+  $('txt').value=$('ocrText').value;$('txtDl').hidden=false;$('content').scrollIntoView();
+}
+function menu(o){$('side').classList.toggle('open',o);$('fab').setAttribute('aria-expanded',o)}
+$('fab').onclick=function(){menu(!$('side').classList.contains('open'))};
+$('side').onclick=function(e){if(e.target.closest('a'))menu(false)};
+addEventListener('keydown',function(e){if(e.key==='Escape')menu(false)});
+</script>
+</body>
+</html>
